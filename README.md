@@ -113,11 +113,14 @@ Uninstall the user-local install with `./install.sh --uninstall` (add
 
 ```bash
 gigabyte-kbd gui
+gigabyte-kbd gui --tray   # start hidden, with only the system-tray icon
 ```
 
 Choose a colour with the swatch or hex field, use a preset, adjust brightness,
 and pick an effect. Closing the window keeps the app in the tray; use **Quit**
-there to exit. If no tray is available, closing the window exits the app.
+there to exit. With `--tray` the window is never shown at startup, which is
+handy for autostarting the tray icon. If no tray is available, closing the
+window exits the app.
 
 ### CLI
 

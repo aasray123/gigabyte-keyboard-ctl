@@ -390,11 +390,13 @@ class MainWindow(QMainWindow):
         QApplication.quit()
 
 
-def main() -> int:
+def main(tray_only: bool = False) -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("gigabyte-kbd")
     app.setApplicationDisplayName("GIGABYTE A16 keyboard backlight")
     app.setDesktopFileName("gigabyte-kbd")
+    # With --tray no window is ever shown, so closing the window must not quit.
+    app.setQuitOnLastWindowClosed(False)
 
     settings = config.load()
     try:
@@ -407,5 +409,9 @@ def main() -> int:
         return 1
 
     window = MainWindow(lamp, settings)
-    window.show()
+    if tray_only and window.tray is not None:
+        # Start hidden: only the system-tray icon is visible.
+        pass
+    else:
+        window.show()
     return app.exec()

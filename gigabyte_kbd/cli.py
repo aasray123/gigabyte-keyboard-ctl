@@ -261,7 +261,7 @@ def cmd_gui(args: argparse.Namespace) -> int:
         print(f"Error: GUI dependencies are missing: {exc}", file=sys.stderr)
         print("Install PyQt6 (e.g. sudo pacman -S python-pyqt6).", file=sys.stderr)
         return 1
-    return gui_main()
+    return gui_main(tray_only=args.tray)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -280,9 +280,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("detect", help="print the detected device IDs").set_defaults(
         func=cmd_detect
     )
-    sub.add_parser("gui", help="open the graphical control panel").set_defaults(
-        func=cmd_gui
+    gui_parser = sub.add_parser("gui", help="open the graphical control panel")
+    gui_parser.add_argument(
+        "--tray",
+        action="store_true",
+        help="start hidden with only a system-tray icon",
     )
+    gui_parser.set_defaults(func=cmd_gui)
     sub.add_parser("config", help="print the configuration").set_defaults(
         func=cmd_config
     )
